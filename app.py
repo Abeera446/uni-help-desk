@@ -8,17 +8,33 @@ st.set_page_config(page_title="University Help Desk", page_icon="🎓")
 st.title("🎓 University Help Desk")
 st.caption("Ask about attendance, fees, exams, the library or the hostel.")
 
+DARK_CSS = """
+<style>
+.stApp, [data-testid="stHeader"], [data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] { background: #17112A; }
+[data-testid="stSidebar"], [data-testid="stChatMessage"],
+[data-testid="stChatInput"] div { background-color: #251B42; }
+.stApp, .stApp h1, .stApp h3, .stApp p, .stApp li, .stApp label,
+.stApp textarea, [data-testid="stHeader"] button { color: #F1ECFF; }
+.stApp textarea::placeholder { color: #B9AED6; }
+[data-testid="stBaseButton-secondary"] { background: #17112A; border-color: #6D5A9E; }
+[data-testid="stChatInput"] button svg { color: #F1ECFF; }
+</style>
+"""
+
 rag.load_resources()
 history = st.session_state.setdefault("history", [])
 
 with st.sidebar:
+    if st.toggle("🌙 Dark mode"):
+        st.markdown(DARK_CSS, unsafe_allow_html=True)
+    st.divider()
     st.subheader("Sample questions")
     clicked = None
     for sample in config.SAMPLE_QUESTIONS:
         if st.button(sample, width="stretch"):
             clicked = sample
     st.divider()
-    st.caption("Light or dark mode: open the ⋮ menu, then Settings.")
     if st.button("Clear chat", type="tertiary"):
         history.clear()
 
