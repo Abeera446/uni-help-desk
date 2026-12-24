@@ -4,7 +4,7 @@
 
 I built this web app as part of the **Generative & Agentic AI Training** course offered by **PakAngels, HEC-NCEAC and PEC**.
 
-➡️ **[Try the live app here]([https://your-app-name.streamlit.app](https://uni-policy-chatbot.streamlit.app/))**
+➡️ **[Try the live app here](https://uni-policy-chatbot.streamlit.app**
 
 ## Purpose
 
